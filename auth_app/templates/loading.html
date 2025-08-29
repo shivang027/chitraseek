@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Search Loading</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        
+        .loading-container {
+            display: flex;
+            width: 90%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .left-panel {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid #eee;
+        }
+        
+        .left-panel img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .left-panel h2 {
+            margin-top: 30px;
+            color: #333;
+        }
+        
+        .right-panel {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .search-animation {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #f9f9f9;
+        }
+        
+        .searching-text {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: #666;
+            font-size: 18px;
+        }
+        
+        .face-circle {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(0.5);
+            animation: faceAppear 2s infinite;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin-top: 30px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            animation: progressLoad 5s linear forwards;
+        }
+        
+        .result-container {
+            display: none;
+            width: 100%;
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        .match-found {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        
+        .match-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .match-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+        
+        .match-details {
+            flex: 1;
+        }
+        
+        .match-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .match-similarity {
+            color: #4facfe;
+            font-weight: bold;
+        }
+        
+        .no-match {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+        }
+        
+        .no-match-icon {
+            font-size: 60px;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+        }
+        
+        .quick-match {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            display: none;
+        }
+        
+        .quick-match h3 {
+            color: #4CAF50;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes faceAppear {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+        
+        @keyframes progressLoad {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-container">
+        <div class="left-panel">
+            <img id="uploadedImage" src="" alt="Uploaded Photo">
+            <h2>Your Uploaded Photo</h2>
+        </div>
+        
+        <div class="right-panel">
+            <div class="search-animation" id="searchAnimation"></div>
+            <div class="quick-match" id="quickMatch">
+                <h3>Quick Match Found!</h3>
+                <div class="match-item">
+                    <img class="match-image" id="quickMatchImage" src="" alt="Match">
+                    <div class="match-details">
+                        <div class="match-name" id="quickMatchName">Loading...</div>
+                        <div class="match-similarity" id="quickMatchSimilarity">98% similarity</div>
+                    </div>
+                </div>
+                <button id="viewAllMatches" style="margin-top: 20px; padding: 10px 20px; background: #4facfe; color: white; border: none; border-radius: 5px; cursor: pointer;">View All Matches</button>
+            </div>
+            <div class="result-container" id="resultContainer"></div>
+            <div class="no-match" id="noMatch" style="display: none;">
+                <div class="no-match-icon">✖</div>
+                <h3>No Matches Found</h3>
+                <p>We couldn't find any matching faces in our database.</p>
+                <button id="tryAgainBtn" style="margin-top: 20px; padding: 10px 20px; background: #4facfe; color: white; border: none; border-radius: 5px; cursor: pointer;">Try Another Image</button>
+            </div>
+            <div class="searching-text" id="searchingText">Searching for matching faces...</div>
+            
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load the uploaded image from sessionStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadedImage = sessionStorage.getItem('faceImage');
+            if (uploadedImage) {
+                document.getElementById('uploadedImage').src = uploadedImage;
+            }
+            
+            // Create face searching animation
+            const searchAnimation = document.getElementById('searchAnimation');
+            const faceImages = [
+                'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80',
+                'https://images.unsplash.com/photo-1554151228-14d9def656e4?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80',
+                'https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80',
+                'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80',
+                'https://images.unsplash.com/photo-1546820389-44d77e1f3b31?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80',
+                'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80',
+                'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80',
+                'https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80'
+            ];
+            
+            const names = ['James Wilson', 'Sophia Chen', 'Liam Johnson', 'Emma Garcia', 'Noah Martinez', 'Olivia Brown', 'William Lee', 'Ava Rodriguez'];
+            
+            // Create floating faces
+            function createFaces() {
+                for (let i = 0; i < 8; i++) {
+                    const face = document.createElement('div');
+                    face.className = 'face-circle';
+                    face.style.backgroundImage = `url(${faceImages[i]})`;
+                    face.style.left = `${10 + Math.random() * 80}%`;
+                    face.style.top = `${10 + Math.random() * 70}%`;
+                    face.style.animationDelay = `${i * 0.3}s`;
+                    searchAnimation.appendChild(face);
+                }
+            }
+            
+            createFaces();
+            
+            // Simulate different search scenarios
+            const scenarios = [
+                { type: 'quick', time: 2000 }, // Quick match found after 2 seconds
+                { type: 'none', time: 3000 },  // No matches found after 3 seconds
+                { type: 'full', time: 2000 }   // Full results after 5 seconds
+            ];
+            
+            // Randomly select a scenario (for demo purposes)
+            const scenario = scenarios[Math.floor(Math.random() * scenarios.length)];
+            
+            setTimeout(() => {
+                handleSearchResult(scenario.type);
+            }, scenario.time);
+            
+            // Handle the search result based on scenario
+            function handleSearchResult(resultType) {
+                const searchAnimation = document.getElementById('searchAnimation');
+                const searchingText = document.getElementById('searchingText');
+                const progressBar = document.getElementById('progressBar');
+                const resultContainer = document.getElementById('resultContainer');
+                const noMatch = document.getElementById('noMatch');
+                const quickMatch = document.getElementById('quickMatch');
+                
+                // Stop the progress bar animation
+                progressBar.style.animation = 'none';
+                progressBar.style.width = '100%';
+                
+                if (resultType === 'quick') {
+                    // Show quick match found
+                    searchingText.style.display = 'none';
+                    quickMatch.style.display = 'flex';
+                    
+                    // Set quick match details
+                    const randomIndex = Math.floor(Math.random() * faceImages.length);
+                    document.getElementById('quickMatchImage').src = faceImages[randomIndex];
+                    document.getElementById('quickMatchName').textContent = names[randomIndex];
+                    document.getElementById('quickMatchSimilarity').textContent = 
+                        `${Math.floor(Math.random() * 10) + 90}% similarity`;
+                    
+                    // Handle view all matches button
+                    document.getElementById('viewAllMatches').addEventListener('click', function() {
+                        quickMatch.style.display = 'none';
+                        showFullResults();
+                    });
+                    
+                    // After 3 seconds, automatically show full results if user doesn't click
+                    setTimeout(() => {
+                        if (quickMatch.style.display === 'flex') {
+                            quickMatch.style.display = 'none';
+                            showFullResults();
+                        }
+                    }, 3000);
+                    
+                } else if (resultType === 'none') {
+                    // Show no matches found
+                    searchAnimation.style.display = 'none';
+                    searchingText.style.display = 'none';
+                    noMatch.style.display = 'flex';
+                    
+                    // Handle try again button
+                    document.getElementById('tryAgainBtn').addEventListener('click', function() {
+                        window.location.reload();
+                    });
+                    
+                } else {
+                    // Show full results
+                    showFullResults();
+                }
+            }
+            
+            // Display full results
+            function showFullResults() {
+                const searchAnimation = document.getElementById('searchAnimation');
+                const searchingText = document.getElementById('searchingText');
+                const resultContainer = document.getElementById('resultContainer');
+                
+                searchAnimation.style.display = 'none';
+                searchingText.style.display = 'none';
+                resultContainer.style.display = 'block';
+                
+                // Generate random matches (3-5 results)
+                const numResults = Math.floor(Math.random() * 3) + 3;
+                let resultsHTML = '<h3 style="text-align: center; margin-bottom: 20px;">Matching Results</h3>';
+                
+                for (let i = 0; i < numResults; i++) {
+                    const randomIndex = Math.floor(Math.random() * faceImages.length);
+                    const similarity = Math.floor(Math.random() * 30) + 65; // 65-95%
+                    
+                    resultsHTML += `
+                        <div class="match-item">
+                            <img class="match-image" src="${faceImages[randomIndex]}" alt="Match ${i+1}">
+                            <div class="match-details">
+                                <div class="match-name">${names[randomIndex]}</div>
+                                <div class="match-similarity">${similarity}% similarity</div>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                resultContainer.innerHTML = resultsHTML;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<div id="result"></div>
+<h1>Kuch Nhi mila Bhai!</h1>
+<script>
+document.getElementById("searchBtn").addEventListener("click", function() {
+    let fileInput = document.getElementById("fileInput").files[0];
+    if (!fileInput) {
+        alert("Please select a file");
+        return;
+    }
+
+    let formData = new FormData();
+    formData.append("file", fileInput);
+
+    fetch("http://localhost:8001/recognize", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        let resultDiv = document.getElementById("result");
+        if (data.match) {
+            resultDiv.innerHTML = `
+                <h3>Match Found</h3>
+                <p>Name: ${data.name}</p>
+                <p>Phone: ${data.phone_number}</p>
+                <p>Email: ${data.email}</p>
+                <p>Address: ${data.address}</p>
+                <img src="${data.image_url}" width="150">
+            `;
+        } else {
+            resultDiv.innerHTML = `<p>${data.message}</p>`;
+        }
+    });
+});
+</script>

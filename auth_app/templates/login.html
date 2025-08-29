@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circular Login Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #1f1631;
+            position: relative;
+            overflow: hidden;
+        }
+        #vanta-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .login-container {
+            width: 500px;
+            height: 500px;
+            background: rgba(31, 22, 49,0.8);
+            border-radius: 50%;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 20px;
+            z-index: 10;
+        }
+        .animated-border {
+            position: absolute;
+            width: 540px;
+            height: 540px;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: rotate 3s linear infinite;
+        }
+        .animated-border::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px dashed rgb(234, 144, 159);
+        }
+        .radiating-lines {
+            position: absolute;
+            width: 580px;
+            height: 580px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none;
+        }
+        .radiating-lines::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(transparent 60%, rgba(52, 152, 219, 0.7));
+            opacity: 0;
+            animation: radiate 3s infinite;
+        }
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        @keyframes radiate {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.2);
+            }
+        }
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+        }
+        .input-field-container {
+            position: relative;
+            width: 80%;
+        }
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 20px;
+            text-align: left;
+            padding-left: 15px;
+            box-shadow: 0px 2px 5px white;
+            background-color: rgba(31, 22, 49,0.8);
+        }
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 18px;
+            color: #3498db;
+        }
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            color: white;
+        }
+        .checkbox-container input {
+            margin-right: 10px;
+        }
+        .login-btn {
+            width: 50%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 20px;
+            background: #3498db;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .login-btn:hover {
+            background: #2980b9;
+        }
+        @media (max-width: 480px) {
+            .login-container {
+                width: 90%;
+                height: auto;
+                border-radius: 20px;
+                padding: 20px;
+            }
+            .animated-border, .radiating-lines {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+  <div id="vanta-background"></div>
+  <div class="radiating-lines"></div>
+  <div class="animated-border"></div> 
+  
+  <div class="login-container">
+    <img src="https://tse2.mm.bing.net/th?id=OIP.4GulFj0OULDUeelV0H0uNgHaHa&pid=Api&P=0&h=180" alt="Login Logo" class="login-logo">
+    
+    <form method="POST" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      
+      <!-- Username/Email -->
+      {{ form.username.errors }}
+      <input type="text" name="username" class="input-field" placeholder="Username" required>
+
+      <!-- Password -->
+      {{ form.password.errors }}
+      <div class="input-field-container">
+        <input type="password" name="password" id="password" class="input-field" placeholder="Password" required>
+        <span class="password-toggle" onclick="togglePasswordVisibility()">👁️</span>
+      </div>
+
+      <div class="checkbox-container">
+        <input type="checkbox" id="terms" required> I agree to the terms and conditions
+      </div>
+
+      <button class="login-btn" type="submit">Login</button>
+    </form>
+  </div>
+
+  <!-- VANTA BACKGROUND -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.net.min.js"></script>
+  <script>
+
+
+        VANTA.NET({
+            el: "body", // Apply effect to the entire body
+            mouseControls: false,
+            touchControls: false,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 10.00,
+            color: 0xff4500, // Customize color (change as needed)
+            backgroundColor: 0x000000, // Set background color
+            points: 5.00, // Adjust net density
+            maxDistance: 30.00
+        });
+
+    function togglePasswordVisibility() {
+      const passwordField = document.getElementById("password");
+      if (passwordField.type === "password") {
+        passwordField.type = "text";
+      } else {
+        passwordField.type = "password";
+      }
+    }
+  </script>
+</body>
+</html>

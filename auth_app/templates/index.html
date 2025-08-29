@@ -1,0 +1,237 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project</title>
+<link rel="stylesheet" href="{% static 'auth_app/style.css' %}">
+</head>
+<body>
+  <!-- Container for the Vanta.js effect -->
+  <div id="vanta-background"></div>
+  <div class="nav">
+    <div id="logo">
+      <h1>ChitraSeek</h1>
+    </div>
+    <div class="nav_mini">
+      <a href="">HOME</a>
+      <a href="#Abt">ABOUT US</a>
+      <a href="#contacting">CONTACT US</a>
+      <a href="">USES</a>
+    </div>
+<div class="login">
+  {% if user.is_authenticated %}
+    <span class="welcome-msg">Welcome, {{ user.username }}!</span>
+    <a href="{% url 'login' %}" class="logout-btn">Logout</a>
+  {% else %}
+    <a href="{% url 'login' %}?next={{ request.path }}" class="login-btn">Log In</a>
+  {% endif %}
+</div>
+  </div>
+
+
+  <div class="upload-container">
+    <h2 class="upload-title">---UPLOAD FILES---</h2>
+    <div class="upload-box">
+      <!-- <img src="https://storage.googleapis.com/a1aa/image/KvV-ULVmlHA9Fz3zpHgkzJvxS7fEj0C6asLe8rKuDMo.jpg" alt="Upload Illustration" class="upload-icon"> -->
+      <img src="{%static 'auth_app/upload.avif' %}" alt="Upload Illustration" class="upload-icon">
+      <p class="upload-text">Drag & Drop</p>
+      <p class="upload-subtext">Your files here Or Browse to upload</p>
+      <p class="upload-info">Only JPEG, PNG, JPG files with max size of 5 MB.</p>
+      <input type="file" id="fileInput" accept=".jpg, .jpeg, .png" style="display: none;">
+      <label for="fileInput" class="upload-label">Choose File</label>
+      <p id="fileNameDisplay" class="file-name"></p>
+    </div>
+    <button class="save-button">Search Faces</button>
+  </div>
+
+
+  
+
+  <div class="container">
+    <!-- Uses Section -->
+    <div class="uses">
+      <h2 id="h2">Practical Applications</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Official Verification</h3>
+          <p>Governments can identify individuals within a country using the ID proof assigned to them. This allows for official verification and ensures that the person's identity is accurately linked to their records, facilitating various administrative and legal processes.</p>
+        </div>
+        <div class="card">
+          <h3>Social Search</h3>
+          <p>We can search for a specific person's ID, such as their Instagram or Facebook profiles. This allows for easy access to their social media information, helping to identify individuals and gather relevant details about them across different platforms.</p>
+        </div>
+        <div class="card">
+          <h3>Corporate Offices</h3>
+          <p> It's possible to gather information about employees simply by inputting their images. This method allows for easy identification and retrieval of relevant details, which can be useful for managing employee data and enhancing organizational efficiency.</p>
+        </div>
+        <div class="card">
+          <h3>Universities/Colleges</h3>
+          <p>We often gather detailed information about individuals by obtaining their pictures. This helps in identifying them more easily and gaining a better understanding of who they are, which can be useful in various campus activities and interactions.</p>
+        </div>
+        <div class="card">
+          <h3>Smart Healthcare</h3>
+          <p>Smart healthcare uses face recognition to automate patient identification, retrieve medical records instantly, and enhance security. It reduces paperwork, prevents identity fraud, and improves personalized treatment. Hospitals can streamline check-ins, monitor patients, and ensure accurate medical history access with facial authentication.</p>
+        </div>
+      </div>
+    </div>
+    <div class="abt_container">
+      <div class="about-section" id="Abt">
+        <h2>About Us</h2>
+        <p>
+          Welcome to our website! We are a passionate team dedicated to creating innovative solutions and delivering exceptional experiences. 
+          Our mission is to empower individuals and businesses through cutting-edge technology and creative thinking. 
+          With a focus on quality and customer satisfaction, we strive to make a positive impact in everything we do.
+          Our face recognition-based image search system is a web application designed to identify individuals by matching their uploaded images with an existing database. This system allows users to upload a photo, which is then processed through a machine learning model to find relevant details such as name, registration number, age, and date of birth. The backend is powered by Flask, handling database queries and API requests efficiently. We use SQLite for data storage, ensuring quick retrieval, with potential future upgrades to cloud databases like PostgreSQL, Firebase, or MongoDB for scalability.
+
+          The frontend is developed using HTML, CSS, and JavaScript, providing a seamless and responsive user experience across all devices. Our application has diverse use cases, including attendance tracking, security verification, lost-and-found services, and digital identity validation. It is particularly useful for educational institutions, businesses, and law enforcement agencies requiring fast and accurate identification.
+
+          To enhance accuracy, we plan to integrate advanced AI-based face recognition techniques. The system is designed with a focus on privacy and security, ensuring user data remains protected. With an intuitive interface and robust backend, our project aims to provide an efficient and reliable solution for face-based identity verification.
+        </p>
+      </div>
+      <div class="img_container">
+        <h2>Developers</h2>
+        <div class="img1">
+          <img src="{% static 'auth_app/Harsh.jpg' %}" alt="#" width="100px">
+          <div class="details">
+            <p>Harsh Raj</p>
+            <p>B.Tech (CSE)</p>
+            <p>LPU</p>
+          </div>
+          
+        </div>
+        <div class="img2">
+          <img src="{% static 'auth_app/Harsh.jpg' %}" alt="#" width="100px">
+          <div class="details">
+            <p>Shivang Yadav</p>
+            <p>BCA</p>
+            <p>LPU</p>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="contact-wrapper" id="contacting">
+    <div class="contact-container">
+        <h2>Contact Form</h2>
+        <form method="post" >
+    {% csrf_token %}
+    <div class="form-row">
+        <div class="input-group">
+            <label for="name">Full Name</label>
+            {{ form.full_name }}
+        </div>
+        <div class="input-group">
+            <label for="email">Email Address</label>
+            {{ form.email }}
+        </div>
+    </div>
+    <div class="input-group">
+        <label for="id_message">Your Message</label>
+        {{ form.message }}
+    </div>
+    <div class="button-container">
+        <button type="submit" class="send-btn">Send Message</button>
+    </div>
+</form>
+
+    </div>
+    <div class="contact-info">
+        <h2>Contact Info</h2>
+        <p>Email: chitraseek@gmail.com</p>
+        <p>LinkedIn: <a href="http://linkedin.com/in/yshivang2">linkedin.com/in/yshivang2</a></p>
+        <p>GitHub: <a href="http://github.com/shivang027">github.com/shivang027</a></p>
+    </div>
+</div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#Abt">About Us</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#contacting">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Follow Us</h3>
+        <ul class="social-links">
+          <li><a href="#" target="_blank"><i class="fab fa-facebook"></i> Facebook</a></li>
+          <li><a href="#" target="_blank"><i class="fab fa-twitter"></i> Twitter</a></li>
+          <li><a href="#" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+          <li><a href="#" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <ul>
+          <li><i class="fas fa-map-marker-alt"></i> Phawara, Punjab, India</li>
+          <li><i class="fas fa-phone"></i> +91 9026282662</li>
+          <li><i class="fas fa-envelope"></i> chitraseek@gmail.com</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 ChitraSeek. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Include Three.js (required for Vanta.js) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <!-- Include Vanta.js NET effect -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.net.min.js"></script>
+  <!-- Initialize Vanta.js -->
+
+<script src="{% static 'auth_app/script.js' %}"></script>
+
+<script>
+
+VANTA.NET({
+            el: "body", // Apply effect to the entire body
+            mouseControls: false,
+            touchControls: false,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0xff4500, // Customize color (change as needed)
+            backgroundColor: 0x000000, // Set background color
+            points: 8.00, // Adjust net density
+            maxDistance: 20.00
+        });
+
+
+
+
+      document.querySelector(".save-button").addEventListener("click", function() {
+    let fileInput = document.getElementById("fileInput").files[0];
+    if (!fileInput) {
+        alert("Please select a file first!");
+        return;
+    }
+
+    // Store file in sessionStorage so we can send it from loading page
+    let reader = new FileReader();
+    reader.onload = function(e) {
+        sessionStorage.setItem("faceImage", e.target.result);
+        window.location.href = "/loading";  // Django route for loading page
+    };
+    reader.readAsDataURL(fileInput);
+});
+
+
+
+
+    </script>
+
+</body>
+</html>
