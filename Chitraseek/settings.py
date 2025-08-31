@@ -144,3 +144,11 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/'  # Where to redirect after login
 LOGOUT_REDIRECT_URL = '/'  # Where to redirect after logout
+
+
+
+PASSWORD_HASHERS = [
+    'django.contrib.auth.hashers.MD5PasswordHasher',      # new passwords (dev)
+    'django.contrib.auth.hashers.PBKDF2PasswordHasher',   # existing passwords
+]
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'

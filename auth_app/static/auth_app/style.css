@@ -3,6 +3,11 @@
     padding: 0;
     box-sizing: border-box;
   }
+  html, body {
+    background-color: black;
+    margin: 0;
+    padding: 0;
+}
   ::selection{
     background-color: #28a745;
   }
@@ -550,4 +555,4 @@ h2 {
 }
 
 
-
+/* for welocome message */

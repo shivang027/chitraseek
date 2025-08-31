@@ -5,11 +5,129 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 <link rel="stylesheet" href="{% static 'auth_app/style.css' %}">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Navbar container */
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background-color: rgba(31,22,49,0.85);
+    height: 80px;
+    gap: 20px;
+    box-shadow: 1px 1px 10px gray;
+  }
+
+  /* Logo */
+  #logo h1 {
+    font-family: monospace;
+    color: lightgray;
+    text-shadow: 1px 1px 5px black;
+  }
+
+  /* Nav links */
+  .nav_mini {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+  }
+
+  .nav_mini a {
+    text-decoration: none;
+    color: gray;
+    font-family: monospace;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+  }
+
+  .nav_mini a:hover {
+    color: white;
+  }
+
+  /* LOGIN block */
+  .login {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .welc_f {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .welcome-msg {
+    font-family: monospace;
+    color: lightgray;
+    font-size: 0.95rem;
+    line-height: 1.1;
+  }
+
+  /* Login/Logout Buttons */
+  .login-btn, .logout-btn {
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Animated gradients */
+  .login-btn {
+    background: linear-gradient(90deg, #28a745, #45a049);
+    background-size: 200% 200%;
+  }
+
+  .login-btn:hover {
+    background-position: right center;
+    transform: scale(1.1);
+    box-shadow: 0 0 10px #28a745, 0 0 20px #28a745;
+  }
+
+  .logout-btn {
+    background: linear-gradient(90deg, #f44336, #d32f2f);
+    background-size: 200% 200%;
+  }
+
+  .logout-btn:hover {
+    background-position: right center;
+    transform: scale(1.1);
+    box-shadow: 0 0 10px #f44336, 0 0 20px #f44336;
+  }
+
+  /* Pulse animation (optional extra) */
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+  }
+
+  .login-btn:hover, .logout-btn:hover {
+    animation: pulse 0.5s ease-in-out;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .nav { flex-direction: column; height: auto; align-items: flex-start; gap: 10px; padding: 12px; }
+    .nav_mini { gap: 12px; flex-wrap: wrap; }
+    .login { width: 100%; justify-content: flex-start; }
+  }
+</style>
 </head>
 <body>
   <!-- Container for the Vanta.js effect -->
-  <div id="vanta-background"></div>
+  <div id="vanta-background"></div> 
   <div class="nav">
     <div id="logo">
       <h1>ChitraSeek</h1>
@@ -18,16 +136,20 @@
       <a href="">HOME</a>
       <a href="#Abt">ABOUT US</a>
       <a href="#contacting">CONTACT US</a>
-      <a href="">USES</a>
+      <a href="#uses">USES</a>
     </div>
 <div class="login">
   {% if user.is_authenticated %}
-    <span class="welcome-msg">Welcome, {{ user.username }}!</span>
+    <div class="welc_f">
+      <span class="welcome-msg">Welcome,<br>{{ user.username }}!</span>
+    </div>
     <a href="{% url 'login' %}" class="logout-btn">Logout</a>
   {% else %}
     <a href="{% url 'login' %}?next={{ request.path }}" class="login-btn">Log In</a>
   {% endif %}
 </div>
+
+
   </div>
 
 
@@ -51,7 +173,7 @@
 
   <div class="container">
     <!-- Uses Section -->
-    <div class="uses">
+    <div class="uses" id="uses">
       <h2 id="h2">Practical Applications</h2>
       <div class="cards">
         <div class="card">
@@ -102,7 +224,7 @@
           
         </div>
         <div class="img2">
-          <img src="{% static 'auth_app/Harsh.jpg' %}" alt="#" width="100px">
+          <img src="{% static 'auth_app/dfg.jpg' %}" alt="#" width="100px">
           <div class="details">
             <p>Shivang Yadav</p>
             <p>BCA</p>
@@ -152,11 +274,11 @@
       <div class="footer-section">
         <h3>Quick Links</h3>
         <ul>
-          <li><a href="#">Home</a></li>
-          <li><a href="#Abt">About Us</a></li>
-          <li><a href="#">Services</a></li>
-          <li><a href="#contacting">Contact</a></li>
-        </ul>
+                    <li><a href="#"><i class="fas fa-home " ></i> Home</a></li>
+                    <li><a href="#Abt"><i class="fas fa-info-circle " ></i> About Us</a></li>
+                    <li><a href="#"><i class="fas fa-concierge-bell " ></i> Services</a></li>
+                    <li><a href="#contacting"><i class="fas fa-envelope "></i> Contact</a></li>
+                </ul>
       </div>
 
       <div class="footer-section">
@@ -183,6 +305,23 @@
       <p>&copy; 2025 ChitraSeek. All Rights Reserved.</p>
     </div>
   </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   <!-- Include Three.js (required for Vanta.js) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>

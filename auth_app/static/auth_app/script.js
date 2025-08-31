@@ -27,20 +27,20 @@ document.getElementById('fileInput').addEventListener('change', function (event)
     }
   });
   
-  VANTA.NET({
-            el: "body", // Apply effect to the entire body
-            mouseControls: false,
-            touchControls: false,
-            gyroControls: false,
-            minHeight: 200.00,
-            minWidth: 200.00,
-            scale: 1.00,
-            scaleMobile: 1.00,
-            color: 0xff4500, // Customize color (change as needed)
-            backgroundColor: 0x000000, // Set background color
-            points: 8.00, // Adjust net density
-            maxDistance: 20.00
-        });
+  // VANTA.NET({
+  //           el: "body", // Apply effect to the entire body
+  //           mouseControls: false,
+  //           touchControls: false,
+  //           gyroControls: false,
+  //           minHeight: 200.00,
+  //           minWidth: 200.00,
+  //           scale: 1.00,
+  //           scaleMobile: 1.00,
+  //           color: 0xff4500, // Customize color (change as needed)
+  //           backgroundColor: 0x000000, // Set background color
+  //           points: 8.00, // Adjust net density
+  //           maxDistance: 20.00
+  //       });
 
 
 document.querySelector(".save-button").addEventListener("click", function() {

@@ -3,233 +3,648 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Circular Login Form</title>
+    <title>Django Geometric Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+        
         body {
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            background: #1f1631;
-            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            padding: 20px;
             overflow: hidden;
+            position: relative;
         }
-        #vanta-background {
-            position: absolute;
+        
+        /* Abstract Geometric Background */
+        .geometric-background {
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             z-index: -1;
+            overflow: hidden;
         }
-        .login-container {
-            width: 500px;
-            height: 500px;
-            background: rgba(31, 22, 49,0.8);
+        
+        .geometric-shape {
+            position: absolute;
+            opacity: 0.15;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            top: -50px;
+            left: -50px;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            bottom: -30px;
+            right: 10%;
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation-delay: -5s;
+        }
+        
+        .shape-3 {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(45deg, #2ecc71, #27ae60);
+            top: 40%;
+            left: 70%;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation-delay: -10s;
+        }
+        
+        .shape-4 {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(45deg, #f39c12, #d35400);
+            bottom: 20%;
+            left: 20%;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation-delay: -7s;
+        }
+        
+        .line {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            animation: lineAnimation 15s infinite linear;
+        }
+        
+        .line-1 {
+            width: 150px;
+            height: 2px;
+            top: 20%;
+            left: 10%;
+            transform: rotate(45deg);
+            animation-delay: 0s;
+        }
+        
+        .line-2 {
+            width: 100px;
+            height: 2px;
+            bottom: 30%;
+            right: 15%;
+            transform: rotate(-30deg);
+            animation-delay: -3s;
+        }
+        
+        .line-3 {
+            width: 120px;
+            height: 2px;
+            top: 60%;
+            left: 5%;
+            transform: rotate(75deg);
+            animation-delay: -7s;
+        }
+        
+        .line-4 {
+            width: 80px;
+            height: 2px;
+            top: 10%;
+            right: 20%;
+            transform: rotate(-15deg);
+            animation-delay: -10s;
+        }
+        
+        .login-wrapper {
+            position: relative;
+            width: 750px;
+            height: 750px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .circle-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
             border-radius: 50%;
-            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            background: radial-gradient(circle at center, rgba(45, 62, 80, 0.8) 0%, rgba(26, 37, 48, 0.9) 70%);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: circleAppear 1.2s ease-out; 
+            backdrop-filter: blur(5px);
+        }
+        
+        .circle-inner {
+            width: 95%;
+            height: 95%;
+            border-radius: 50%;
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: rotate 60s linear infinite;
+        }
+        
+        .login-container {
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            text-align: center;
-            position: relative;
-            padding: 20px;
+            padding: 60px;
             z-index: 10;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
-        .animated-border {
+        
+        .login-container::before {
+            content: '';
             position: absolute;
-            width: 540px;
-            height: 540px;
-            border-radius: 50%;
-            border: 4px solid transparent;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            animation: rotate 3s linear infinite;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 6s infinite linear;
+            z-index: -1;
         }
-        .animated-border::before {
-            content: "";
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            border: 4px dashed rgb(234, 144, 159);
-        }
-        .radiating-lines {
-            position: absolute;
-            width: 580px;
-            height: 580px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            pointer-events: none;
-        }
-        .radiating-lines::before {
-            content: "";
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: radial-gradient(transparent 60%, rgba(52, 152, 219, 0.7));
-            opacity: 0;
-            animation: radiate 3s infinite;
-        }
-        @keyframes rotate {
-            from {
-                transform: rotate(0deg);
-            }
-            to {
-                transform: rotate(360deg);
-            }
-        }
-        @keyframes radiate {
-            0% {
-                opacity: 0;
-                transform: scale(0.8);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1);
-            }
-            100% {
-                opacity: 0;
-                transform: scale(1.2);
-            }
-        }
+        
         .login-logo {
-            width: 80px;
-            height: 80px;
-            margin-bottom: 15px;
+            width: 110px;
+            height: 110px;
+            margin-bottom: 20px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #3498db, #2980b9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: logoPulse 3s infinite ease-in-out;
         }
+        
+        .form-title {
+            color: white;
+            font-size: 26px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .form-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-align: center;
+            max-width: 350px;
+            line-height: 1.5;
+        }
+        
+        /* Error message styling */
+        .error-container {
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid rgba(231, 76, 60, 0.5);
+            border-radius: 10px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .error-message:before {
+            content: "⚠";
+            margin-right: 8px;
+            font-size: 16px;
+        }
+        
         .input-field-container {
             position: relative;
-            width: 80%;
+            width: 100%;
+            max-width: 350px;
+            margin: 15px 0;
         }
+        
         .input-field {
             width: 100%;
-            padding: 10px;
-            margin: 15px 0;
+            padding: 16px 20px;
+            padding-left: 45px;
             border: none;
-            border-radius: 20px;
-            text-align: left;
-            padding-left: 15px;
-            box-shadow: 0px 2px 5px white;
-            background-color: rgba(31, 22, 49,0.8);
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
         }
+        
+        .input-field:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .input-field.error {
+            border: 1px solid #e74c3c;
+            background: rgba(231, 76, 60, 0.1);
+        }
+        
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #3498db;
+            font-size: 18px;
+        }
+        
         .password-toggle {
             position: absolute;
-            right: 15px;
+            right: 18px;
             top: 50%;
             transform: translateY(-50%);
             cursor: pointer;
             font-size: 18px;
             color: #3498db;
+            user-select: none;
+            transition: transform 0.3s ease;
         }
+        
+        .password-toggle:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+        
         .checkbox-container {
             display: flex;
             align-items: center;
-            margin: 10px 0;
-            color: white;
+            margin: 20px 0;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            max-width: 350px;
+            width: 100%;
         }
+        
         .checkbox-container input {
             margin-right: 10px;
+            accent-color: #3498db;
         }
+        
         .login-btn {
-            width: 50%;
-            padding: 10px;
-            margin-top: 10px;
+            width: 100%;
+            max-width: 350px;
+            padding: 16px;
             border: none;
-            border-radius: 20px;
-            background: #3498db;
+            border-radius: 30px;
+            background: linear-gradient(to right, #3498db, #2980b9);
             color: white;
             font-weight: bold;
+            font-size: 16px;
             cursor: pointer;
-            transition: 0.3s;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+            position: relative;
+            overflow: hidden;
         }
+        
         .login-btn:hover {
-            background: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.6);
         }
-        @media (max-width: 480px) {
-            .login-container {
+        
+        .login-btn:active {
+            transform: translateY(0);
+        }
+        
+        .login-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .login-btn:hover::after {
+            left: 100%;
+        }
+        
+        .home-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 100;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .home-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 350px;
+            gap: 15px;
+        }
+        
+        .django-info {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        /* Animations */
+        @keyframes circleAppear {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        
+        @keyframes logoPulse {
+            0% { transform: scale(1); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4); }
+            100% { transform: scale(1); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); }
+        }
+        
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(-10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(10px, -15px) rotate(5deg); }
+            66% { transform: translate(-5px, 10px) rotate(-5deg); }
+        }
+        
+        @keyframes lineAnimation {
+            0% { opacity: 0.1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 0.1; }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 850px) {
+            .login-wrapper {
                 width: 90%;
                 height: auto;
-                border-radius: 20px;
-                padding: 20px;
             }
-            .animated-border, .radiating-lines {
+            
+            .circle-background, .login-container {
+                width: 100%;
+                height: auto;
+                border-radius: 25px;
+                padding: 40px;
+            }
+            
+            .circle-inner {
                 display: none;
+            }
+            
+            .login-logo {
+                width: 90px;
+                height: 90px;
+                font-size: 35px;
+            }
+            
+            .form-title {
+                font-size: 24px;
+            }
+            
+            .form-subtitle {
+                max-width: 100%;
+            }
+            
+            .error-container {
+                max-width: 100%;
+            }
+            
+            .home-btn {
+                top: 15px;
+                left: 15px;
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+            
+            .geometric-shape {
+                display: none;
+            }
+            
+            .shape-1, .shape-2 {
+                display: block;
+                opacity: 0.1;
             }
         }
     </style>
 </head>
 <body>
-  <div id="vanta-background"></div>
-  <div class="radiating-lines"></div>
-  <div class="animated-border"></div> 
-  
-  <div class="login-container">
-    <img src="https://tse2.mm.bing.net/th?id=OIP.4GulFj0OULDUeelV0H0uNgHaHa&pid=Api&P=0&h=180" alt="Login Logo" class="login-logo">
+    <!-- Abstract Geometric Background -->
+    <div class="geometric-background">
+        <div class="geometric-shape shape-1"></div>
+        <div class="geometric-shape shape-2"></div>
+        <div class="geometric-shape shape-3"></div>
+        <div class="geometric-shape shape-4"></div>
+        
+        <div class="line line-1"></div>
+        <div class="line line-2"></div>
+        <div class="line line-3"></div>
+        <div class="line line-4"></div>
+    </div>
     
-    <form method="POST" novalidate>
-      {% csrf_token %}
-      {{ form.non_field_errors }}
-      
-      <!-- Username/Email -->
-      {{ form.username.errors }}
-      <input type="text" name="username" class="input-field" placeholder="Username" required>
+    <!-- Home Button -->
+    <a href="/" class="home-btn" title="Go to Home Page">
+        <i class="fas fa-home"></i>
+    </a>
+    
+    <div class="login-wrapper">
+        <div class="circle-background">
+            <div class="circle-inner"></div>
+        </div>
+        
+        <div class="login-container">
+            <div class="login-logo">
+                <i class="fas fa-lock"></i>
+            </div>
+            
+            <h2 class="form-title">Secure Login</h2>
+            <p class="form-subtitle">Enter your credentials to access your account</p>
+            
+            <!-- Django Error Messages with custom message -->
+            {% if form.non_field_errors %}
+            <div class="error-container">
+                <p class="error-message">Wrong credentials, please enter correct ones</p>
+            </div>
+            {% endif %}
 
-      <!-- Password -->
-      {{ form.password.errors }}
-      <div class="input-field-container">
-        <input type="password" name="password" id="password" class="input-field" placeholder="Password" required>
-        <span class="password-toggle" onclick="togglePasswordVisibility()">👁️</span>
-      </div>
+            <form method="POST" novalidate id="loginForm">
+                {% csrf_token %}
+                
+                <!-- Username Field -->
+                <div class="input-field-container">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" name="username" class="input-field {% if form.username.errors %}error{% endif %}" 
+                           placeholder="Username" required value="{{ form.username.value|default:'' }}">
+                </div>
+                
+                <!-- Password Field -->
+                <div class="input-field-container">
+                    <i class="fas fa-key input-icon"></i>
+                    <input type="password" name="password" id="password" 
+                           class="input-field {% if form.password.errors %}error{% endif %}" 
+                           placeholder="Password" required>
+                    <span class="password-toggle" onclick="togglePasswordVisibility()">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                </div>
+                
+                <div class="checkbox-container">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember"><a>I accept to all the term and condition.</a></label>
+                </div>
+                
+                <div class="button-group">
+                    <button class="login-btn" type="submit">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </div>
+                
+                <p class="django-info">Powered by Django Authentication</p>
+            
+            </form>
 
-      <div class="checkbox-container">
-        <input type="checkbox" id="terms" required> I agree to the terms and conditions
-      </div>
+    </div>
 
-      <button class="login-btn" type="submit">Login</button>
-    </form>
-  </div>
-
-  <!-- VANTA BACKGROUND -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.net.min.js"></script>
-  <script>
+    <script>
 
 
-        VANTA.NET({
-            el: "body", // Apply effect to the entire body
-            mouseControls: false,
-            touchControls: false,
-            gyroControls: false,
-            minHeight: 200.00,
-            minWidth: 200.00,
-            scale: 1.00,
-            scaleMobile: 10.00,
-            color: 0xff4500, // Customize color (change as needed)
-            backgroundColor: 0x000000, // Set background color
-            points: 5.00, // Adjust net density
-            maxDistance: 30.00
+
+
+
+
+
+
+        // Toggle password visibility
+        function togglePasswordVisibility() {
+            const passwordField = document.getElementById('password');
+            const eyeIcon = document.querySelector('.password-toggle i');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                eyeIcon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                eyeIcon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+        
+        // Add focus animation to inputs
+        const inputs = document.querySelectorAll('.input-field');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.style.animation = 'inputFocus 0.5s ease';
+            });
+            
+            input.addEventListener('blur', () => {
+                input.parentElement.style.animation = '';
+            });
         });
-
-    function togglePasswordVisibility() {
-      const passwordField = document.getElementById("password");
-      if (passwordField.type === "password") {
-        passwordField.type = "text";
-      } else {
-        passwordField.type = "password";
-      }
-    }
-  </script>
+        
+        // Form submission handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('.login-btn');
+            const originalHtml = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+            submitBtn.disabled = true;
+            
+            // In a real application, this would be handled by Django
+            // We're just simulating a brief loading state
+            setTimeout(() => {
+                submitBtn.innerHTML = originalHtml;
+                submitBtn.disabled = false;
+            }, 1500);
+        });
+        
+        // If there are errors, add shake animation to form
+        {% if form.errors %}
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginContainer = document.querySelector('.login-container');
+            loginContainer.style.animation = 'shake 0.5s ease';
+            
+            setTimeout(() => {
+                loginContainer.style.animation = '';
+            }, 500);
+        });
+        {% endif %}
+    </script>
 </body>
 </html>

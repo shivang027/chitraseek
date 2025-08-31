@@ -4,7 +4,7 @@ from django.contrib.auth.forms import AuthenticationForm
 from .forms import RegisterForm
 from contact1.forms import ContactForm
 import requests
-
+from django.contrib.auth.forms import PasswordResetForm
 def home_view(request):
     if request.method == 'POST':
         form = ContactForm(request.POST)
@@ -27,6 +27,9 @@ def register_view(request):
     return render(request, 'register.html', {'form': form})
 
 def login_view(request):
+    # Initialize forms
+    password_reset_form = PasswordResetForm()
+    
     if request.method == 'POST':
         form = AuthenticationForm(request, data=request.POST)
         if form.is_valid():
@@ -35,7 +38,16 @@ def login_view(request):
             return redirect('home')
     else:
         form = AuthenticationForm()
-    return render(request, 'index.html', {'form': form})
+    
+    context = {
+        'form': form,
+        'password_reset_form': password_reset_form
+    }
+    
+    return render(request, 'index.html', context)
+    
+
+
 
 def logout_view(request):
     logout(request)
