@@ -3,6 +3,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.forms import AuthenticationForm
 from .forms import RegisterForm
 from contact1.forms import ContactForm
+import requests
 
 def home_view(request):
     if request.method == 'POST':
@@ -45,3 +46,15 @@ def loading(request):
 
 def result(request):
     return render(request,"result.html")
+
+
+def search_face(request):
+    if request.method == "POST":
+        file = request.FILES['image']
+        response = requests.post(
+            "http://127.0.0.1:8001/recognize",
+            files={"file": file}
+        )
+        data = response.json()
+        return render(request, "result.html", {"data": data})
+    return render(request, "upload.html")

@@ -2,9 +2,11 @@ from fastapi import FastAPI, File, UploadFile
 import face_recognition
 import django
 import os
-
+import numpy as np
+import io
+#fg
 # Setup Django
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "myproject.settings")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "chitraseek.settings")
 django.setup()
 
 from database.models import Person
@@ -13,8 +15,9 @@ app = FastAPI()
 
 @app.post("/recognize")
 async def recognize_face(file: UploadFile = File(...)):
-    # Load uploaded image
-    image = face_recognition.load_image_file(file.file)
+    # Read and load uploaded image
+    contents = await file.read()
+    image = face_recognition.load_image_file(io.BytesIO(contents))
     encodings = face_recognition.face_encodings(image)
 
     if not encodings:
@@ -26,7 +29,11 @@ async def recognize_face(file: UploadFile = File(...)):
     for person in Person.objects.all():
         if not person.face_embedding:
             continue
-        match = face_recognition.compare_faces([person.face_embedding], uploaded_encoding)[0]
+
+        # Ensure stored embedding is a NumPy array
+        db_embedding = np.array(person.face_embedding, dtype=float)
+        match = face_recognition.compare_faces([db_embedding], uploaded_encoding)[0]
+        
         if match:
             return {
                 "match": True,
