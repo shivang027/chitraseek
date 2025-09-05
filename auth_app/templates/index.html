@@ -6,7 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
 <link rel="stylesheet" href="{% static 'auth_app/style.css' %}">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -153,23 +152,111 @@
   </div>
 
 
-  <div class="upload-container">
-    <h2 class="upload-title">---UPLOAD FILES---</h2>
-    <div class="upload-box">
-      <!-- <img src="https://storage.googleapis.com/a1aa/image/KvV-ULVmlHA9Fz3zpHgkzJvxS7fEj0C6asLe8rKuDMo.jpg" alt="Upload Illustration" class="upload-icon"> -->
-      <img src="{%static 'auth_app/upload.avif' %}" alt="Upload Illustration" class="upload-icon">
-      <p class="upload-text">Drag & Drop</p>
-      <p class="upload-subtext">Your files here Or Browse to upload</p>
-      <p class="upload-info">Only JPEG, PNG, JPG files with max size of 5 MB.</p>
-      <input type="file" id="fileInput" accept=".jpg, .jpeg, .png" style="display: none;">
-      <label for="fileInput" class="upload-label">Choose File</label>
-      <p id="fileNameDisplay" class="file-name"></p>
+  <div class="main-container">
+
+    <!-- UPLOAD FORM SECTION -->
+    <div class="upload-container">
+        <h2 class="upload-title">---UPLOAD FILES---</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="upload-box">
+                <!-- A placeholder for the image -->
+                     <img src="{%static 'auth_app/upload.avif' %}" alt="Upload Illustration" class="upload-icon">
+                <p class="upload-text">Drag & Drop</p>
+                <p class="upload-subtext">Your files here Or Browse to upload</p>
+                <p class="upload-info">Only JPEG, PNG, JPG files with max size of 5 MB.</p>
+                <!-- The actual file input field, now explicitly defined -->
+                <input type="file" name="image" id="id_image" accept=".jpg, .jpeg, .png" style="display: none;">
+                <!-- The label to trigger the file input -->
+                <label for="id_image" class="upload-label">Choose File</label>
+                <p id="fileNameDisplay" class="file-name"></p>
+            </div>
+            <button type="submit" name="image_submit" class="save-button">Search Faces</button>
+        </form>
     </div>
-    <button class="save-button">Search Faces</button>
-  </div>
+    
 
 
-  
+
+
+
+
+
+     {% comment %} {% include "result.html" %} {% endcomment %}
+
+
+
+
+ <!-- RESULT DISPLAY SECTION -->
+{% if uploaded_image_url %}
+<div class="result-container">
+<div class="result-section">
+<h3>Uploaded Image</h3>
+<img src="{{ uploaded_image_url }}" alt="Uploaded Image" class="result-image">
+</div>
+
+ <!-- Comparison Arrow -->
+ <div class="comparison-arrow">
+  <svg width="40" height="40" viewBox="0 0 40 40">
+ <!-- Arrow pointing right -->
+ <path d="M5,20 L35,20 M25,10 L35,20 L25,30" stroke="#4CAF50" stroke-width="3" fill="none"/>
+</svg>
+ </div>
+<!-- Match Result and Details -->
+{% if result %}
+ <div class="result-info-group">
+        <div class="result-section match-found">
+            <h3>✅ Match Found</h3>
+            <img src="{{ result.image.url }}" alt="Matched Face" class="result-image">
+        </div>
+        
+        <!-- Student Details -->
+        <div class="result-section details-section">
+            <h3>Student Details</h3>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <span class="detail-label">Name:</span>
+                    <span class="detail-value">{{ result.name }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Hostel:</span>
+                    <span class="detail-value">{{ result.hostel }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Section:</span>
+                    <span class="detail-value">{{ result.section }}</span>
+                </div>
+                <div class="detail-item confidence-high">
+                    <span class="detail-label">Confidence:</span>
+                    <span class="detail-value">{{ confidence }}%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="result-info-group">
+        <div class="result-section no-match-found">
+            <h3>❌ No Match Found</h3>
+            <div class="no-match-icon">
+                <svg width="80" height="80" viewBox="0 0 80 80">
+                    <circle cx="40" cy="40" r="35" fill="#ffebee"/>
+                    <path d="M25,25 L55,55 M55,25 L25,55" stroke="#f44336" stroke-width="5"/>
+                </svg>
+            </div>
+        </div>
+        
+        <!-- No Match Details -->
+        <div class="result-section details-section">
+            <div class="detail-item confidence-low">
+                <span class="detail-label">Best Confidence:</span>
+                <span class="detail-value">{{ confidence }}%</span>
+            </div>
+            <p class="suggestion">Try a clearer front-facing photo with good lighting</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endif %} 
 
   <div class="container">
     <!-- Uses Section -->
@@ -256,7 +343,7 @@
         {{ form.message }}
     </div>
     <div class="button-container">
-        <button type="submit" class="send-btn">Send Message</button>
+        <button type="submit" class="send-btn" name="contact_submit">Send Message</button>
     </div>
 </form>
 
@@ -350,23 +437,55 @@ VANTA.NET({
 
 
 
-
-      document.querySelector(".save-button").addEventListener("click", function() {
-    let fileInput = document.getElementById("fileInput").files[0];
-    if (!fileInput) {
-        alert("Please select a file first!");
-        return;
-    }
-
-    // Store file in sessionStorage so we can send it from loading page
-    let reader = new FileReader();
-    reader.onload = function(e) {
-        sessionStorage.setItem("faceImage", e.target.result);
-        window.location.href = "/loading";  // Django route for loading page
-    };
-    reader.readAsDataURL(fileInput);
-});
-
+  document.addEventListener('DOMContentLoaded', () => {
+        // Get the file input element
+        const fileInput = document.getElementById('id_image');
+         const uploadBox = document.querySelector('.upload-box');
+    
+        // Add event listener for file input change
+        if (fileInput && fileNameDisplay) {
+            fileInput.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (file) {
+                    fileNameDisplay.textContent = file.name;
+                } else {
+                    fileNameDisplay.textContent = '';
+                }
+            });
+        }
+    
+        // Add event listeners for drag and drop functionality
+        if (uploadBox && fileInput) {
+            uploadBox.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadBox.style.borderColor = '#1a73e8';
+                uploadBox.style.backgroundColor = '#f9f9ff';
+            });
+    
+            uploadBox.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                uploadBox.style.borderColor = '#d1d5db';
+                uploadBox.style.backgroundColor = '#fff';
+            });
+    
+            uploadBox.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadBox.style.borderColor = '#d1d5db';
+                uploadBox.style.backgroundColor = '#fff';
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    fileInput.files = files;
+                    const file = files[0];
+                    if (file && fileNameDisplay) {
+                        fileNameDisplay.textContent = file.name;
+                    }
+                }
+            });
+        }
+    }); // Get the element to display the file name
+        const fileNameDisplay = document.getElementById('fileNameDisplay');
+        // Get the upload box element
 
 
 

@@ -39,7 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'auth_app',
     'contact1',
-    'database',
+    'data2',
 ]
 
 AUTHENTICATION_BACKENDS = [
@@ -152,3 +152,6 @@ PASSWORD_HASHERS = [
     'django.contrib.auth.hashers.PBKDF2PasswordHasher',   # existing passwords
 ]
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+
+

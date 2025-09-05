@@ -105,6 +105,7 @@
     width: 100px;
     height: 100px;
     margin-bottom: 10px;
+    justify-content: space-between;
   }
   
   .upload-text {
@@ -213,6 +214,8 @@
   #Submit:hover {
     background-color: #218838;
   }
+
+
   
   .container {
     width: 100%;
@@ -553,6 +556,20 @@ h2 {
         transform: translateY(0);
     }
 }
+        @media (max-width: 600px) {
+            .images-container {
+                flex-direction: column; /* Stack images on small screens */
+                align-items: center;
+                gap: 30px; /* Increase gap for better separation */
+            }
+            .image-display {
+                max-width: 100%; /* Allow image displays to take full width */
+            }
+            .image-display img {
+                width: 100%;
+                max-width: 300px; /* Constrain max width for large images on mobile */
+            }
+        }
 
 
 /* for welocome message */

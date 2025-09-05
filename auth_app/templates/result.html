@@ -1,35 +1,124 @@
-<div id="result"></div>
-<h1>Kuch Nhi mila Bhai!</h1>
-<script>
-document.getElementById("searchBtn").addEventListener("click", function() {
-    let fileInput = document.getElementById("fileInput").files[0];
-    if (!fileInput) {
-        alert("Please select a file");
-        return;
-    }
-
-    let formData = new FormData();
-    formData.append("file", fileInput);
-
-    fetch("http://localhost:8001/recognize", {
-        method: "POST",
-        body: formData
-    })
-    .then(res => res.json())
-    .then(data => {
-        let resultDiv = document.getElementById("result");
-        if (data.match) {
-            resultDiv.innerHTML = `
-                <h3>Match Found</h3>
-                <p>Name: ${data.name}</p>
-                <p>Phone: ${data.phone_number}</p>
-                <p>Email: ${data.email}</p>
-                <p>Address: ${data.address}</p>
-                <img src="${data.image_url}" width="150">
-            `;
-        } else {
-            resultDiv.innerHTML = `<p>${data.message}</p>`;
-        }
-    });
-});
-</script>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+    Student Match
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f3f4f6; /* Tailwind's gray-100 */
+  }
+  </style>
+ </head>
+ <body class="min-h-screen flex items-center justify-center p-4">
+  {% if result %}
+  <div class="max-w-6xl w-full bg-white rounded-2xl px-8 py-6 flex flex-col sm:flex-row items-center gap-8 shadow-lg">
+    <!-- Uploaded Image -->
+    <div class="flex flex-col items-center space-y-2 min-w-[120px]">
+      <p class="text-xs text-blue-700 font-semibold select-none">
+        Uploaded Image
+      </p>
+      <div class="w-24 h-24 rounded-full border-4 border-blue-500 overflow-hidden">
+        {% if uploaded_image_url %}
+          <img src="{{ uploaded_image_url }}" class="w-full h-full object-cover"/>
+        {% endif %}
+      </div>
+    </div>
+    <!-- Arrow -->
+    <div class="flex justify-center items-center">
+      <i class="fas fa-arrow-right text-green-600 text-3xl">
+      </i>
+    </div>
+    <!-- Match Found -->
+    <div class="flex flex-col items-center space-y-2 min-w-[120px]">
+      <p class="text-xs text-gray-700 font-semibold select-none flex items-center gap-1">
+        Match Found
+        <i class="fas fa-check-circle text-green-600">
+        </i>
+      </p>
+      <div class="w-24 h-24 rounded border border-green-400 overflow-hidden">
+        {% if result %}
+          <img src="{{ result.image.url }}" class="w-full h-full object-cover"/>
+        {% endif %}
+      </div>
+    </div>
+    <!-- Student Details -->
+    <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-[320px]">
+      <p class="text-xs text-gray-700 font-semibold select-none col-span-full">
+        Student Details
+      </p>
+      <div class="border border-green-400 rounded px-3 py-1">
+        <p class="text-[10px] text-gray-700 font-semibold select-none">
+          Reg_No:
+        </p>
+        <p class="text-xs text-gray-500 select-text">
+          {{ result.reg_no }}
+        </p>
+      </div>
+      <div class="border border-green-400 rounded px-3 py-1">
+        <p class="text-[10px] text-gray-700 font-semibold select-none">
+          Name:
+        </p>
+        <p class="text-xs text-gray-500 select-text">
+          {{ result.name }}
+        </p>
+      </div>
+      <div class="border border-green-400 rounded px-3 py-1">
+        <p class="text-[10px] text-gray-700 font-semibold select-none">
+          Contact:
+        </p>
+        <p class="text-xs text-gray-500 select-text">
+          {{ result.contact }}
+        </p>
+      </div>
+      <div class="border border-green-400 rounded px-3 py-1">
+        <p class="text-[10px] text-gray-700 font-semibold select-none">
+          Program:
+        </p>
+        <p class="text-xs text-gray-500 select-text">
+          {{ result.program }}
+        </p>
+      </div>
+      <div class="border border-green-400 rounded px-3 py-1">
+        <p class="text-[10px] text-gray-700 font-semibold select-none">
+          Batch:
+        </p>
+        <p class="text-xs text-gray-500 select-text">
+          {{ result.batch }}
+        </p>
+      </div>
+      <div class="border border-green-400 rounded px-3 py-1">
+        <p class="text-[10px] text-gray-700 font-semibold select-none">
+          Section:
+        </p>
+        <p class="text-xs text-gray-500 select-text">
+          {{ result.section }}
+        </p>
+      </div>
+      <div class="border border-green-400 rounded px-3 py-1">
+        <p class="text-[10px] text-gray-700 font-semibold select-none">
+          Hostel:
+        </p>
+        <p class="text-xs text-gray-500 select-text">
+          {{ result.hostel }}
+        </p>
+      </div>
+      <div class="border border-green-400 rounded px-3 py-1">
+        <p class="text-[10px] text-gray-700 font-semibold select-none">
+          Confidence:
+        </p>
+        <p class="text-xs text-gray-500 select-text">
+          {{ confidence }}%
+        </p>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+ </body>
+</html>
