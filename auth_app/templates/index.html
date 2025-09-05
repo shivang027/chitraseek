@@ -5,6 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="{% static 'auth_app/style.css' %}">
 <style>
@@ -122,6 +127,401 @@
     .nav_mini { gap: 12px; flex-wrap: wrap; }
     .login { width: 100%; justify-content: flex-start; }
   }
+
+
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, 30px) scale(1.1); }
+        }
+
+        /* Main card container */
+       .card1 {
+    margin: 100px auto 0 auto; /* Top margin + horizontal centering */
+    max-width: 1200px;
+    width: 100%;
+    background-color: rgba(31, 22, 49,0.8);
+    box-shadow: 1px 1px 20px gray;
+    
+    backdrop-filter: blur(10px);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+ 
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    justify-content: space-between;
+}
+
+
+        .card1::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #82e25d, #5d82e2);
+            z-index: 2;
+        }
+
+        .card1:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6),
+                        0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Image sections container */
+        .images-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .images-container {
+                flex-direction: row;
+                justify-content: center;
+            }
+            
+            .card1 {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 2rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .card1 {
+                flex-direction: row;
+                flex-wrap: nowrap;
+                justify-content: space-between;
+            }
+            
+            .images-container {
+                width: auto;
+                flex: 0 0 auto;
+            }
+        }
+
+        /* Image sections */
+        .image-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            width: 100%;
+            max-width: 250px;
+        }
+
+.image-container-uploaded {
+    width: 100%;
+    height: 100%;
+    min-width: 10rem;
+    max-width: 10rem;
+    min-height: 10rem;
+    max-height: 10rem;
+    border-radius: 20px;
+    object-fit: cover;
+    border: 4px solid transparent;
+    background: linear-gradient(45deg, #5d82e2, #82e25d) border-box;
+    mask-composite: exclude;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(93, 130, 226, 0.5);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.image-container-match {
+    width: 100%;
+    height: 100%;
+    min-width: 10rem;
+    max-width: 10rem;
+    min-height: 10rem;
+    max-height: 10rem;
+    border-radius: 20px;
+    object-fit: cover;
+    border: 4px solid transparent;
+    background: linear-gradient(45deg, #5d82e2, #82e25d) border-box;
+    mask-composite: exclude;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(93, 130, 226, 0.5);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+
+        @media (max-width: 480px) {
+            .image-container-uploaded {
+                width: 8rem;
+                height: 8rem;
+            }
+            
+            .image-container-match {
+                width: 6rem;
+                height: 6rem;
+            }
+        }
+        
+        /* Image styling */
+        .image-container-uploaded img, .image-container-match img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .image-container-uploaded:hover img, .image-container-match:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Arrow icon with animation */
+        .arrow-icon {
+            color: #82e25d;
+            font-size: 2rem;
+            animation: pulse-arrow 2s infinite ease-in-out;
+            position: relative;
+            padding: 0.5rem;
+        }
+
+        .arrow-icon::before {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(130, 226, 93, 0.2);
+            z-index: -1;
+            animation: pulse-ring 2s infinite ease-in-out;
+        }
+
+        @media (min-width: 768px) {
+            .arrow-icon {
+                transform: rotate(0);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .arrow-icon {
+                transform: rotate(90deg);
+            }
+        }
+
+        @keyframes pulse-arrow {
+            0%, 100% { transform: scale(1) translateX(0); opacity: 0.9; }
+            50% { transform: scale(1.2) translateX(5px); opacity: 1; }
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 0.3; }
+            100% { transform: scale(0.8); opacity: 0.7; }
+        }
+
+        /* Student details grid */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        @media (min-width: 640px) {
+            .details-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Section title */
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+            grid-column: 1 / -1;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #82e25d, #5d82e2);
+            border-radius: 3px;
+        }
+
+        /* Individual detail items */
+        .detail-item {
+            border: 1px solid rgba(74, 74, 110, 0.5);
+            background: rgba(63, 63, 97, 0.5);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .detail-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 0;
+            background: linear-gradient(to bottom, #82e25d, #5d82e2);
+            transition: height 0.3s ease;
+        }
+
+        .detail-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            border-color: rgba(130, 226, 93, 0.3);
+        }
+
+        .detail-item:hover::before {
+            height: 100%;
+        }
+
+        .detail-item .label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #b3b3e6;
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .detail-item .value {
+            font-size: 0.9rem;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        /* Status text */
+        .status-text {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: #82e25d;
+            padding: 0.4rem 0.8rem;
+            background: rgba(130, 226, 93, 0.1);
+            border-radius: 20px;
+            border: 1px solid rgba(130, 226, 93, 0.3);
+            animation: pulse-status 3s infinite ease-in-out;
+            font-size: 0.9rem;
+        }
+
+        @keyframes pulse-status {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(130, 226, 93, 0.3); }
+            70% { box-shadow: 0 0 0 8px rgba(130, 226, 93, 0); }
+        }
+
+        /* Uploaded text */
+        .uploaded-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #fff;
+            background: rgba(93, 130, 226, 0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            border: 1px solid rgba(93, 130, 226, 0.3);
+        }
+
+        /* Confidence indicator */
+        .confidence-indicator {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 0.3rem;
+        }
+
+        .confidence-bar {
+            height: 100%;
+            width: 95%;
+            background: linear-gradient(90deg, #82e25d, #5d82e2);
+            border-radius: 3px;
+            animation: fill-bar 1.5s ease-in-out;
+            position: relative;
+        }
+
+        @keyframes fill-bar {
+            from { width: 0; }
+        }
+         .result-info-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            width: 100%;
+        }
+        .result-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            text-align: center;
+        }
+        .no-match-found h3 {
+            font-size: 1.5rem;
+            color: #f44336;
+            margin: 0;
+            font-weight: 700;
+        }
+        .no-match-found .no-match-icon {
+            animation: shake 0.5s infinite;
+        }
+        .details-section {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 1rem;
+            width: 100%;
+            max-width: 300px;
+            background: rgba(63, 63, 97, 0.5);
+            backdrop-filter: blur(5px);
+        }
+        .suggestion {
+            font-size: 0.85rem;
+            color: #b3b3e6;
+            margin: 0.5rem 0 0 0;
+            font-style: italic;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        .toggle-button {
+            padding: 10px 20px;
+            background: linear-gradient(45deg, #82e25d, #5d82e2);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        .toggle-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+        }
 </style>
 </head>
 <body>
@@ -176,87 +576,134 @@
     </div>
     
 
-
-
-
-
-
-
-     {% comment %} {% include "result.html" %} {% endcomment %}
-
-
-
-
- <!-- RESULT DISPLAY SECTION -->
 {% if uploaded_image_url %}
-<div class="result-container">
-<div class="result-section">
-<h3>Uploaded Image</h3>
-<img src="{{ uploaded_image_url }}" alt="Uploaded Image" class="result-image">
-</div>
-
- <!-- Comparison Arrow -->
- <div class="comparison-arrow">
-  <svg width="40" height="40" viewBox="0 0 40 40">
- <!-- Arrow pointing right -->
- <path d="M5,20 L35,20 M25,10 L35,20 L25,30" stroke="#4CAF50" stroke-width="3" fill="none"/>
-</svg>
- </div>
-<!-- Match Result and Details -->
-{% if result %}
- <div class="result-info-group">
-        <div class="result-section match-found">
-            <h3>✅ Match Found</h3>
-            <img src="{{ result.image.url }}" alt="Matched Face" class="result-image">
-        </div>
-        
-        <!-- Student Details -->
-        <div class="result-section details-section">
-            <h3>Student Details</h3>
-            <div class="details-grid">
-                <div class="detail-item">
-                    <span class="detail-label">Name:</span>
-                    <span class="detail-value">{{ result.name }}</span>
-                </div>
-                <div class="detail-item">
-                    <span class="detail-label">Hostel:</span>
-                    <span class="detail-value">{{ result.hostel }}</span>
-                </div>
-                <div class="detail-item">
-                    <span class="detail-label">Section:</span>
-                    <span class="detail-value">{{ result.section }}</span>
-                </div>
-                <div class="detail-item confidence-high">
-                    <span class="detail-label">Confidence:</span>
-                    <span class="detail-value">{{ confidence }}%</span>
-                </div>
-            </div>
-        </div>
-    </div>
-    {% else %}
-    <div class="result-info-group">
-        <div class="result-section no-match-found">
-            <h3>❌ No Match Found</h3>
-            <div class="no-match-icon">
-                <svg width="80" height="80" viewBox="0 0 80 80">
-                    <circle cx="40" cy="40" r="35" fill="#ffebee"/>
-                    <path d="M25,25 L55,55 M55,25 L25,55" stroke="#f44336" stroke-width="5"/>
-                </svg>
-            </div>
-        </div>
-        
-        <!-- No Match Details -->
-        <div class="result-section details-section">
-            <div class="detail-item confidence-low">
-                <span class="detail-label">Best Confidence:</span>
-                <span class="detail-value">{{ confidence }}%</span>
-            </div>
-            <p class="suggestion">Try a clearer front-facing photo with good lighting</p>
-        </div>
-    </div>
+ <div class="card1">
+        <div class="images-container">
+            <!-- Uploaded Image section -->
+            <div class="image-section">
+                <p class="uploaded-text">Uploaded Image</p>
+                <div class="image-container-uploaded">
+                    <img src="{{ uploaded_image_url }}" alt="Uploaded Image">
+                </div>
+            </div>
+            
+            <!-- Arrow icon -->
+            <div class="arrow-icon">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+          {% if result %}  
+            <!-- Match Found section -->
+            <div class="image-section">
+                <p class="status-text">
+                    Match Found <i class="fas fa-check-circle"></i>
+                </p>
+                <div class="image-container-match">
+                    <img src="{{ result.image.url }}" alt="Matched Face" >
+                </div>
+            </div>
+        </div>
+        
+        <!-- Student Details grid -->
+        <div class="details-grid">
+            <p class="section-title">Student Details</p>
+            
+            <div class="detail-item">
+                <p class="label">Reg_No:</p>
+                <p class="value">{{ result.reg_no }}</p>
+            </div>
+            <div class="detail-item">
+                <p class="label">Name:</p>
+                <p class="value">{{ result.name }}</p>
+            </div>
+            <div class="detail-item">
+                <p class="label">Contact:</p>
+                <p class="value">{{ result.contact }}</p>
+            </div>
+            <div class="detail-item">
+                <p class="label">Program:</p>
+                <p class="value">{{ result.program }}</p>
+            </div>
+            <div class="detail-item">
+                <p class="label">Batch:</p>
+                <p class="value">{{ result.batch }}</p>
+            </div>
+            <div class="detail-item">
+                <p class="label">Section:</p>
+                <p class="value">{{ result.section }}</p>
+            </div>
+            <div class="detail-item">
+                <p class="label">Hostel:</p>
+                <p class="value">{{ result.hostel }}</p>
+            </div>
+            <div class="detail-item">
+                <p class="label">Confidence:</p>
+                <p class="value">{{ confidence }}</p>
+                <div class="confidence-indicator">
+                    <div class="confidence-bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+  {% else %}
+            <!-- Match Found section -->
+            <div class="image-section">
+                <p class="status-text">
+                    No Match Found <i class="fas fa-check-circle"></i>
+                </p>
+                <div class="image-container-match">
+                    <img src="{% static 'auth_app/nofound.png' %}" alt="Matched Face" >
+                </div>
+            </div>
+        </div>
+        <!-- Student Details grid -->
+        <div class="details-grid">
+            <p class="section-title">Student Details</p>
+            
+            <div class="detail-item">
+                <p class="label">Reg_No:</p>
+                <p class="value">N/A</p>
+            </div>
+            <div class="detail-item">
+                <p class="label">Name:</p>
+                <p class="value">N/A</p>
+            </div>
+            <div class="detail-item">
+                <p class="label">Contact:</p>
+                <p class="value">N/A</p>
+            </div>
+            <div class="detail-item">
+                <p class="label">Program:</p>
+                <p class="value">N/A</p>
+            </div>
+            <div class="detail-item">
+                <p class="label">Batch:</p>
+                <p class="value">N/A</p>
+            </div>
+            <div class="detail-item">
+                <p class="label">Section:</p>
+                <p class="value">N/A</p>
+            </div>
+            <div class="detail-item">
+                <p class="label">Hostel:</p>
+                <p class="value">N/A</p>
+            </div>
+            <div class="detail-item">
+                <p class="label">Confidence:</p>
+                <p class="value">N/A</p>
+                <div class="confidence-indicator">
+                    <div class="confidence-bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
     {% endif %}
 </div>
 {% endif %} 
+</div>
+
+
+
+
 
   <div class="container">
     <!-- Uses Section -->
